@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <meta charset="UTF-8" /><meta
+    content="width=device-width, initial-scale=1, user-scalable=1, minimum-scale=1, maximum-scale=5"
+    name="viewport"
+  /><meta content="IE=edge" http-equiv="X-UA-Compatible" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+  <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+  <link
+    href="https://feeldreams.github.io/kalokita/style.css"
+    rel="stylesheet"
+    type="text/css"
+  />
+  <script
+    src="https://kit.fontawesome.com/4f3ce16e3e.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <head>
+    <title>Script HTML buat Kamu</title>
+  </head>
+  <body>
+    <!-- Ganti Audio di sini -->
+    <audio
+      src="lagu.mp3"
+      id="linkmp3"
+      class="sembunyi"
+    ></audio>
+
+    <div id="bodyblur">
+      <!-- Wallpaper --><img
+        src="foto2.jpg"
+        id="wallpaper"
+      />
+      <div id="beneranblur"></div>
+    </div>
+
+    <div id="Content">
+      <div id="loveIn">
+        <!-- Tombol Kado -->
+        <label class="lovein">
+          <svg
+            class="line"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- Kotak kado -->
+              <rect x="3" y="8" width="18" height="13" rx="2" ry="2"></rect>
+              <!-- Pita horizontal -->
+              <line x1="3" y1="14" x2="21" y2="14"></line>
+              <!-- Pita vertikal -->
+              <line x1="12" y1="8" x2="12" y2="21"></line>
+              <!-- Pita atas kiri -->
+              <path d="M12 8 C10 4, 6 4, 6 8"></path>
+              <!-- Pita atas kanan -->
+              <path d="M12 8 C14 4, 18 4, 18 8"></path>
+            </g>
+          </svg>
+        </label>
+      </div>
+      <p id="ket">Sentuh Kadonya!</p>
+      <p id="kot"></p>
+
+      <div class="kumpulanstiker">
+        <!-- Stiker untuk Konten -->
+        <img
+          src="foto.jpg"
+          id="fotostiker"
+        />
+        <img src="https://feeldreams.github.io/bwa2.gif" id="fotostiker2" />
+        <img src="https://feeldreams.github.io/mikir.gif" id="fotostiker3" />
+        <img src="https://feeldreams.github.io/mikir.gif" id="fotostiker4" />
+        <img src="foto.jpg" id="fotostiker5" />
+        <img src="foto.jpg" id="fotostiker6" />
+        <img src="foto1.jpg" id="fotostiker7" />
+        <img src="https://feeldreams.github.io/mikir.gif" id="fotostiker8" />
+      </div>
+
+      <div>
+        <blockquote id="bq" data-text="&#9829;">
+          <!-- Konten Isi -->
+          <p id="kalimat">
+            <b class="alt">Hai Mariadi</b><br /><br />Gua mau nanya nih..
+          </p>
+          <p id="kalimat1">
+            <b class="alt"
+              >Apakah gua baik hati dan tidak sombong<br />Ngga Nih? 🤔</b
+            >
+          </p>
+          <!-- Pesan Ditolak -->
+          <div class="sembunyi">
+            <img
+              id="stikerditolak"
+              src="https://feeldreams.github.io/weee.gif"
+            />
+            <span id="kataditolak">ea gabisa 😝</span>
+          </div>
+          <p id="kalimat2ngetikv2">
+            Mampus besok full day<br />Besok jangan mati ege 😌
+          </p>
+          <span id="kalpertanyaan"
+            >Nah kita kan besok ada kelas,<br />Gimana klo kita bikin
+            <b class="garismerah">challenge</b>, siapa besok yang bangun lebih
+            pagi</span
+          >
+          <p id="kalimat3ngetik">
+            <b class="alt"
+              >Anjayy 🤣<br /><br />Siap siap gua yang bakal menang<br />Yang
+              kalah ke gacoan pake masker</b
+            ><br /><br />Catat tgl challenge kita:<br /><span
+              id="tgl"
+            ></span>
+          </p>
+
+          <!-- Tombol Lanjut -->
+          <p id="opsL">Klik untuk Lanjut</p>
+        </blockquote>
+      </div>
+
+      <div id="Tombol">
+        <a id="By" onClick="fungsimau()">Iyaa</a>
+        <a id="Bn" onClick="btn='Bn';fungsibaru(btn)">Engga</a>
+
+        <span id="penggantiBy" class="sembunyi">Ayo</span>
+        <span id="penggantiBn" class="sembunyi">Gamau</span>
+      </div>
+
+      <!-- Pesan yang dikirim ke WhatsApp -->
+      <span id="pesanWA" class="sembunyi">Gua siap ke gacoan pake masker</span>
+    </div>
+
+    <!-- Jangan Edit Bagian Ini -->
+    <script>
+      const body = document.querySelector("body");
+      const swalst = Swal.mixin({
+        timer: 2777,
+        allowOutsideClick: false,
+        showConfirmButton: false,
+        timerProgressBar: true,
+        imageHeight: 90,
+      });
+      audio = new Audio("" + linkmp3.src);
+      const swals = Swal.mixin({
+        allowOutsideClick: false,
+        cancelButtonColor: "#FF0040",
+        imageWidth: 100,
+        imageHeight: 100,
+      });
+      const style = document.createElement("style");
+      var today = new Date();
+      var dd = String(today.getDate()).padStart(2, "0");
+      var mm = String(today.getMonth() + 1).padStart(2, "0");
+      var yyyy = today.getFullYear();
+      const monthNames = [
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ];
+      today = dd + " " + monthNames[today.getMonth()] + " " + yyyy;
+      tgl.innerHTML += " " + today;
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "fas fa-heart";
+        heart.style.left = Math.random() * 90 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        body.appendChild(heart);
+      }
+      setInterval(function name(params) {
+        var heartArr = document.querySelectorAll(".fa-heart");
+        if (heartArr.length > 100) {
+          heartArr[0].remove();
+        }
+      }, 100);
+    </script>
+    <!-- Sampai Sini -->
+    <script src="script.js"></script>
+  </body>
+</html>
